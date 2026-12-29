@@ -20,4 +20,5 @@ Add these under Settings, Secrets and variables, Actions. Never put them in a fi
 The app ID is `com.vibrantarchive.stillwater`. It is in `capacitor.config.json` and `ios/App/App.xcodeproj/project.pbxproj`, and it can't change after the first upload.
 
 Fish photos are public domain or CC0 from Wikimedia Commons, apart from the oarfish (Sandstein, CC BY 3.0).
+The main music is petal by 9jackjack8 (downloaded from Pixabay). The Mystic Pond song was supplied by the owner.
 The font is Jersey 20 (SIL Open Font License).
