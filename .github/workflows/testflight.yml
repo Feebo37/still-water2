@@ -1,0 +1,38 @@
+# Builds the real app and sends it to App Store Connect, where it shows up in TestFlight. Start it by hand.
+name: Send to TestFlight
+on:
+  workflow_dispatch:
+    inputs:
+      version: {description: Version number, default: '1.0'}
+jobs:
+  send:
+    runs-on: macos-26
+    timeout-minutes: 45
+    env:
+      TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+      KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      VERSION: ${{ inputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: npm ci && npm run sync
+      - name: Build
+        run: |
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release \
+            -destination 'generic/platform=iOS' -archivePath build/App.xcarchive \
+            MARKETING_VERSION="$VERSION" CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" CODE_SIGNING_ALLOWED=NO archive
+      - name: Sign and send
+        env:
+          KEY: ${{ secrets.ASC_KEY }}
+        run: |
+          K="$RUNNER_TEMP/key.p8"; printf '%s\n' "$KEY" > "$K"
+          plutil -create xml1 opt.plist
+          plutil -insert method -string app-store-connect opt.plist
+          plutil -insert destination -string upload opt.plist
+          plutil -insert signingStyle -string automatic opt.plist
+          plutil -insert teamID -string "$TEAM_ID" opt.plist
+          xcodebuild -exportArchive -archivePath build/App.xcarchive -exportOptionsPlist opt.plist -exportPath build/out \
+            -allowProvisioningUpdates -authenticationKeyPath "$K" -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER_ID"
+          rm -f "$K"

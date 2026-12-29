@@ -1,0 +1,1 @@
+{"name":"still-water","version":"1.0.0","private":true,"scripts":{"build":"node tools/build.mjs","sync":"npm run build && cap sync ios"},"dependencies":{"@capacitor/core":"^8.7.2","@capacitor/haptics":"^8.0.3","@capacitor/ios":"^8.7.2","@capacitor/preferences":"^8.0.2"},"devDependencies":{"@capacitor/cli":"^8.7.2"}}
