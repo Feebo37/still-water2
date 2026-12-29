@@ -3,7 +3,7 @@ import {cpSync,rmSync,readFileSync,writeFileSync} from 'node:fs';
 rmSync('www',{recursive:true,force:true});cpSync('game','www',{recursive:true});
 let s=readFileSync('www/index.html','utf8');
 const swap=(a,b)=>{if(!s.includes(a))throw Error('build: cannot find '+a.slice(0,60));s=s.replace(a,()=>b)};
-swap('width=device-width,initial-scale=1','width=device-width,initial-scale=1,viewport-fit=cover');
+swap('width=device-width,initial-scale=1,','width=device-width,initial-scale=1,viewport-fit=cover,');
 swap('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+20&display=swap">','');
 s=s.replace(/<meta name="claude:search"[^>]*>\n?/,'').replace(/<title>.*?<\/title>/,'<title>Still Water</title>');
 // Keep clear of the notch and the home bar.
