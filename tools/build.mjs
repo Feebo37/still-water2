@@ -10,7 +10,7 @@ s=s.replace(/<meta name="claude:search"[^>]*>\n?/,'').replace(/<title>.*?<\/titl
 swap('</style>',`
 @font-face{font-family:"Jersey 20";src:url(jersey20.woff2) format("woff2")}
 :root{--st:max(env(safe-area-inset-top),10px);--sb:env(safe-area-inset-bottom);--tab:calc(56px + var(--sb))}
-#top{top:calc(var(--st) + 2px)}#sub{top:calc(var(--st) + 46px)}#dial{top:calc(var(--st) + 94px)}.pane{padding-top:calc(var(--st) + 52px)}#tabs{padding-bottom:var(--sb)}
+#top{top:calc(var(--st) + 2px)}#sub{top:calc(var(--st) + 46px)}#dial{top:calc(var(--st) + 94px)}#dbtn{top:calc(var(--st) + 98px)}.pane{padding-top:calc(var(--st) + 52px)}#tabs{padding-bottom:var(--sb)}
 .dlg{padding-top:calc(var(--st) + 10px);padding-bottom:calc(var(--sb) + 10px)}
 </style>`);
 // iOS can clear web storage, so the save is also kept in the app's own storage. HX is the phone's tap feedback.
