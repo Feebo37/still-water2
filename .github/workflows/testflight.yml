@@ -6,7 +6,7 @@ on:
       version: {description: Version number, default: '1.0'}
 jobs:
   send:
-    runs-on: macos-26
+    runs-on: macos-26-intel
     timeout-minutes: 45
     env:
       TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
