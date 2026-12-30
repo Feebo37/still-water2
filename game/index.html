@@ -570,7 +570,7 @@ const STEP=[[2,2],[14,1.4],[30,1.25],[46,.75],[66,.715]];
 // Caviar opens chests. ROE = chance and amount when you catch a fish, LAY = caviar a minute from a fish in your tank, both by rarity.
 const ROE=[[.25,1],[.5,1],[1,3],[1,8],[1,30],[1,150]],LAY=[.006,.01,.03,.08,.25,1];
 // Boats open places. Rods slow every fish down, and rare fish the most.
-const BOATS=[{n:'Old Dock'},{n:'Rowboat',c:600},{n:'Sail Raft',c:4500},{n:'Motorboat',c:20000},{n:'Icebreaker',c:85000},{n:'Fishing Ship',c:380000},{n:'Iron Ship',c:2800000},{n:'Golden Galleon',c:18000000}];
+const BOATS=[{n:'Old Dock'},{n:'Rowboat',c:1000},{n:'Sail Raft',c:9000},{n:'Motorboat',c:55000},{n:'Icebreaker',c:280000},{n:'Fishing Ship',c:1200000},{n:'Iron Ship',c:6000000},{n:'Golden Galleon',c:28000000}];
 const RODS=['Stick','Bamboo','Fiberglass','Carbon','Titanium','Captain','Storm','Golden','Kraken','Starlight'],RODC=[[140,82,40],[196,170,84],[90,170,120],[60,66,78],[150,166,184],[196,66,60],[84,96,190],[236,186,60],[126,70,170],[120,220,240]];
 const rodName=l=>RODS[Math.min(l,RODS.length-1)]+' Rod'+(l>=RODS.length?' +'+(l-RODS.length+1):''),rodCost=l=>Math.round(70*1.95**l/10)*10,rodSlow=(l,r)=>1/(1+l*(.02+.006*r));
 // Outfits cost gems. p is the bonus in percent.
